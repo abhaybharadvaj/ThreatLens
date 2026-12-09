@@ -1,0 +1,76 @@
+[
+  {
+    "title": "Multiple failed login attempts",
+    "description": "15 failed logins for admin within 2 minutes",
+    "username": "admin",
+    "sourceIp": "192.168.1.105",
+    "eventType": "BRUTE_FORCE",
+    "severity": "HIGH",
+    "failedAttempts": 15,
+    "timeWindowMinutes": 2
+  },
+  {
+    "title": "Credential stuffing against VPN gateway",
+    "description": "Hundreds of failed logins across many usernames, one success at the end",
+    "username": "svc-vpn",
+    "sourceIp": "203.0.113.45",
+    "eventType": "BRUTE_FORCE",
+    "severity": "CRITICAL",
+    "failedAttempts": 240,
+    "timeWindowMinutes": 10,
+    "details": { "followedBySuccess": true }
+  },
+  {
+    "title": "Impossible travel detected",
+    "description": "Login from India then from Brazil",
+    "username": "priya.nair",
+    "sourceIp": "198.51.100.23",
+    "eventType": "IMPOSSIBLE_TRAVEL",
+    "severity": "HIGH",
+    "details": { "previousCountry": "India", "country": "Brazil", "hoursBetween": 1 }
+  },
+  {
+    "title": "Unapproved admin role granted",
+    "description": "User added to Domain Admins with no change ticket",
+    "username": "j.carter",
+    "sourceIp": "10.0.4.17",
+    "eventType": "PRIVILEGE_ESCALATION",
+    "severity": "HIGH",
+    "details": { "newRole": "Domain Admin", "approvedChange": false }
+  },
+  {
+    "title": "Large outbound transfer after hours",
+    "description": "2.4 GB uploaded to an unknown cloud storage host at 02:10",
+    "username": "m.rossi",
+    "sourceIp": "10.0.7.88",
+    "eventType": "DATA_EXFILTRATION",
+    "severity": "CRITICAL",
+    "details": { "megabytesTransferred": 2400, "destination": "files.unknown-share.example", "offHours": true }
+  },
+  {
+    "title": "Port scan from internal host",
+    "description": "Host probed 450 ports across the finance subnet",
+    "sourceIp": "10.0.9.54",
+    "eventType": "PORT_SCAN",
+    "severity": "MEDIUM",
+    "details": { "portsScanned": 450 }
+  },
+  {
+    "title": "Minor failed login burst",
+    "description": "5 failed logins for a regular user",
+    "username": "a.khan",
+    "sourceIp": "10.0.2.31",
+    "eventType": "BRUTE_FORCE",
+    "severity": "LOW",
+    "failedAttempts": 5,
+    "timeWindowMinutes": 10
+  },
+  {
+    "title": "Unrecognised USB device mounted",
+    "description": "Unknown mass-storage device connected to a finance workstation",
+    "username": "s.lee",
+    "sourceIp": "10.0.5.12",
+    "eventType": "SUSPICIOUS_DEVICE",
+    "severity": "MEDIUM"
+  }
+]
